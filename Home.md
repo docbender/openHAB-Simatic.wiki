@@ -70,7 +70,7 @@ Port diagnostic info configuration format:
 Port statuses:
 <table>
   <tr><td><b>Status</b></td><td><b>Description</b></td><td><b>Returned values</b></td></tr>
-  <tr><td>state</td><td>Return current port status.</td><td>0 - Unknown<br>1 - Listening (opened and ready)<br>2 - Closed<br>3 - Not exist<br>4 - Not available (probably used)<br>5 - RESPONSE_ERROR</td></tr>
+  <tr><td>state</td><td>Return current port status.</td><td>0 - Unknown<br>1 - Listening (opened and ready)<br>2 - Closed<br>3 - Not exist<br>4 - Not available (probably used)<br>5 - Response error (connection lost)</td></tr>
   <tr><td>previous_state</td><td>Return previous port status</td><td>Same as state</td></tr>
   <tr><td>state_change_time</td><td>Return time when status was changed</td><td>DateTime value</td></tr>
 </table>
