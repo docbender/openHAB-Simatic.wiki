@@ -25,15 +25,19 @@ In openhab.cfg is binding configured this way:
     ################################### Simatic Binding ######################################
     #
     # plc - define tagret PLC by IP address, cpu rack and slot. Definition look IP:rack.slot (ex.: 192.168.254.36:0.2). 
+    # Above that communication type can be optionally specify at the end separate by semicolon.
+    # Supported communication types : PG, OP and S7.
     # It is possible defined more PLCs ex. plc, plc1, plc315,... 
     # 
     # refresh - check for new data interval - default 30000ms   
     #
     simatic:refresh=2000      
     simatic:plc=192.168.254.36:0.2
-    simatic:plc1212=192.168.254.99:0.1
+    simatic:plc1212=192.168.254.99:0.1:OP
     simatic:plc1515=192.168.254.127:0.1
     simatic:plc417=192.168.254.128:0.3
+
+When communication type is not specified, S7 is selected as default.
 
 ## Item configuration
 
