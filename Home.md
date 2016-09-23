@@ -50,7 +50,7 @@ Configuration format:
 <table>
   <tr><td><b>Configuration parameter</b></td><td><b>Description</b></td></tr>
   <tr><td>plc name</td><td>PLC name that is specified in binding configuration in openhab.cfg. For <i>simatic:plc=</i> plc name is <b>plc</b>. For <i>simatic:plc1=</i> plc name is <b>plc1</b>.</td></tr>
-  <tr><td>simatic item address</td><td>It is the address under which the data is stored in the Simatic device (ex. DB1.DBX0.0, MW400, I5.4)</td></tr>
+  <tr><td>simatic item address</td><td>It is the address under which the data is stored in the Simatic device (ex. DB1.DBX0.0, MW400, I5.4, QW80). Only Inputs(I), Outputs(Q), Flags(M) and Datablocks (DB) are supported.</td></tr>
   <tr><td>used data type</td><td>Optional. Allow define data type. See table <i>Supported data types</i></td></tr>
   <tr><td>direction</td><td>Optional. Can be <b>I</b> - input, <b>O</b> - output or <b>IO</b> - both (default). It is used only for request data from connected devices. So if all device items are outputs only, there would be no requesting for data from device.</td></tr>
 </table>
