@@ -29,7 +29,7 @@ In openhab.cfg is binding configured this way:
     # Supported communication types : PG, OP and S7.
     # It is possible defined more PLCs ex. plc, plc1, plc315,... 
     # 
-    # refresh - check for new data interval - default 30000ms   
+    # refresh - check for new data interval - default 1000ms   
     #
     simatic:refresh=2000      
     simatic:plc=192.168.254.36:0.2
