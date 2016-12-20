@@ -65,11 +65,11 @@ Example of binding configuration:
     Color     TestColor01              { simatic="plc:MD100:rgb:O" }
 
 ### Diagnostic item configuration
-Binding itself offers some diagnostic states. There are available statuses for communication port itself and also statuses for connected devices. These statuses can be provided into openHAB if they are properly configured (by use configuration parameter _info_ behind port name or device address). 
+Binding itself offers some diagnostic states. There are available statuses for connected devices. These statuses can be provided into openHAB if they are properly configured (by use configuration parameter _info_ behind PLC name). 
 
-Port diagnostic info configuration format:
+PLC diagnostic info configuration format:
 
-    simatic="plc name:info:port status"
+    simatic="plc_name:info:state"
 
 Port statuses:
 <table>
