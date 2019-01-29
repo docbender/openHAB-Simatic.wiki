@@ -1,6 +1,6 @@
 ## Introduction
 
-This binding for openHAB has ability to connect Simatic PLC over Ethernet with isoTCP. So it is possible to connect to the Simatic PLC S7-300, S7-400, S7-1200 and S7-1500 series. H-system is not supported.
+This binding for openHAB has ability to connect Simatic PLC over Ethernet with isoTCP. So it is possible to connect to the Simatic PLC S7-200, S7-300, S7-400, S7-1200 and S7-1500 series. H-system is not supported.
 
 Binding uses libnodave library to provide connection (https://sourceforge.net/projects/libnodave/). 
 
@@ -26,7 +26,7 @@ In openhab.cfg is binding configured this way:
     #
     # plc - define tagret PLC by IP address, cpu rack and slot. Definition look IP:rack.slot (ex.: 192.168.254.36:0.2). 
     # Above that communication type can be optionally specify at the end separate by semicolon.
-    # Supported communication types : PG, OP and S7.
+    # Supported communication types : PG, OP, S7 and 200 (S7-200 connection).
     # It is possible defined more PLCs ex. plc, plc1, plc315,... 
     # 
     # refresh - check for new data interval - default 1000ms   
@@ -36,6 +36,7 @@ In openhab.cfg is binding configured this way:
     simatic:plc1212=192.168.254.99:0.1:OP
     simatic:plc1515=192.168.254.127:0.1
     simatic:plc417=192.168.254.128:0.3
+    simatic:plc200=192.168.254.128:0.3:200
 
 When communication type is not specified, S7 is selected as default.
 
