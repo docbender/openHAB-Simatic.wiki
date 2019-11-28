@@ -65,6 +65,17 @@ Example of binding configuration:
     String    Item05    "Value[%s]"    { simatic="plc:DB10.DBB10:array[32]:O" }
     Color     TestColor01              { simatic="plc:MD100:rgb:O" }
 
+### Items optimisation
+For large project it is necessary to optimise transferred address space.
+For fastest response is ideal put all data into one data area (datablock, bit memory, inputs, outputs) one by one without any gaps. That's because data from PLC are read in blocks. If there is gap between 2 defined data greater than 32 bytes, new read transaction is established. Same if there are lot of variables or gaps smaller than 32 bytes and block size is over limit. Maximum block size is PDU size depended. Its size is by PLC:
+<table>
+  <tr><td><b>PLC type</b></td><td><b>Supported<br>PDU size [B]</b></td><td><b>Maximum data size<br>in read transaction [B]</b></td></tr> 
+  <tr><td>S7-300<br>S7-1200</td><td>240</td><td>222</td></tr> 
+  <tr><td>S7-400<br>S7-1500 over CP1543</td><td>480</td><td>462</td></tr> 
+  <tr><td>S7-1500</td><td>960</td><td>942</td></tr> 
+</table>
+Optimised address space = fewer blocks = fewer transactions = faster response
+
 ### Diagnostic item configuration
 Binding itself offers some diagnostic states. There are available statuses for connected devices. These statuses can be provided into openHAB if they are properly configured (by use configuration parameter _info_ behind PLC name). 
 
