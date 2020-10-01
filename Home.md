@@ -9,6 +9,28 @@ Copy binding [release](https://github.com/docbender/openHAB-Simatic/releases) in
 
 ## Bridge
 A Simatic Bridge is needed to connect to PLC. It provides exactly one communication channel to single PLC. Basic configuration is determined by the IP address, rack and slot.
+### Bridge Configuration
+Basic bridge configuration requires to know PLC address, rack and slot. Additional parameters can be defined.
+
+<table>
+  <tr><td><b>Parameter</b></td><td><b>Notes</b></td></tr>
+  <tr><td>address</td><td>Network IP/Host address of PLC.</td></tr>
+  <tr><td>rack</td><td>The rack number in which CPU is presented.</td></tr>
+  <tr><td>slot</td><td>The slot number where CPU is inserted.</td></tr>
+  <tr><td>pollRate</td><td>Read period [ms]. Default is 1000ms.</td></tr>
+  <tr><td>charset</td><td>Define code page for communicated strings (e.g. ISO-8859-1, cp1250). If blank or wrong code page is defined, system code page is used. Used code page is printed into log file as INFO.</td></tr>
+  <tr><td>communicationType</td><td>Which type of communication should be established. Possibilities are PG, OP, S7 (default).</td></tr>
+  <tr><td>isS7200</td><td>Communication partner is CP243 (Simatic S7-200)</td></tr>
+</table>
+
+Bridge definition together with things can be defined in text files. See [generic things configuration](https://www.openhab.org/docs/configuration/things.html#defining-bridges-using-files) for details. In short text files .things are located in ${OPENHAB_CONF}/things folder. Basic bridge configuration with required parameters looks like this:
+
+`Bridge simatic:bridge:<plc_id> "Label" @ "Location" [ address="<host/ip address>", rack="<rack number>", slot="<slot number>" ]`
+
+Example:
+
+`Bridge simatic:bridge:S7-416 "My PLC"  [ address="192.168.1.36", rack="0", slot="2", charset="ISO-8859-1" ]`
+
 
 ## Things
 To any individual bridge things could be added. Things are user defined.
