@@ -56,7 +56,7 @@ For _generic_device_ thing binding supports channels types listed in the table b
   <tr><td>chRollershutter</td><td>byte, word</td><td>MB5, MW5</td><td>If word for state is specified lower byte is for position, upper byte for StopMove/UpDown (1-Move,2-Stop,4-Up,8-Down). Otherwise only position is expected.</td></tr>
 </table>
 
-Every channel has two parameters _stateAddress_ and _commandAddress_. At least one must have a defined value. Supported PLC areas are inputs _I(E)_, outputs _Q(A)_, memory _M_ and datablocks _DB_.
+Every channel has two parameters _stateAddress_ and _commandAddress_. At least one must have a defined value. Supported PLC areas are inputs _I(E)_, outputs _Q(A)_, memory _M_ and datablocks _DB_. Symbolic addressing is not supported.
 
 Channel text file definition as part of thing:
 
@@ -91,6 +91,8 @@ Channel text file definition as part of thing:
                 Type chDimmer: rate [ stateAddress="DB10.DBB1", commandAddress="DB10.DBB2" ]
                 Type chString: text [ stateAddress="DB10.DBB3[20]", commandAddress="DB10.DBB3[20]" ]
         }
+    }
+    Bridge simatic:bridge:S7-1210 "My second PLC"  [ address="192.168.1.37", rack="0", slot="1" ] {
         Thing generic_device rollers "Rollershutters" {
             Channels:
                 Type chRollershutter: rs1 [ stateAddress="MB100", commandAddress="MB101" ]            
