@@ -53,7 +53,7 @@ For _generic_device_ thing binding supports channels types listed in the table b
   <tr><td>chContact</td><td>bit, byte</td><td>IB0, MB10.0, DB1.DBX0.0</td><td>0 - off, 1 - on</td></tr>
   <tr><td>chSwitch</td><td>bit, byte</td><td>IB0, MB10.0, DB1.DBX0.0</td><td>0 - off, 1 - on</td></tr>
   <tr><td>chDimmer</td><td>byte</td><td>MB100, DB1.DBB10</td><td>Value range is 0-100</td></tr>
-  <tr><td>chRollershutter</td><td>byte, word</td><td>MB5, MW5</td><td>If word for state is specified lower byte is for position, upper byte for StopMove/UpDown (1-Move,2-Stop,4-Up,8-Down). Otherwise only position is expected.</td></tr>
+  <tr><td>chRollershutter</td><td>byte</td><td>MB5</td><td>State specifies position (0-100%). Command sends Stop/Up/Down (2-Stop,4-Up,8-Down).</td></tr>
 </table>
 
 Every channel has two parameters _stateAddress_ and _commandAddress_. At least one must have a defined value. Supported PLC areas are inputs _I(E)_, outputs _Q(A)_, memory _M_ and datablocks _DB_. Symbolic addressing is not supported.
@@ -96,6 +96,25 @@ Channel text file definition as part of thing:
         Thing generic_device rollers "Rollershutters" {
             Channels:
                 Type chRollershutter: rs1 [ stateAddress="MB100", commandAddress="MB101" ]            
-                Type chRollershutter: rs2 [ stateAddress="MW102", commandAddress="MB104" ]
+                Type chRollershutter: rs2 [ stateAddress="MB102", commandAddress="MB103" ]
         }
     }
+
+## Optimisation
+For large systems slow response can be observed. Generally it is caused by non-optimised configuration.
+
+At design time it important to remember to optimise transferred data. Ideal layout is put all data into one data area (datablock) one by one without any gaps. That's because data from PLC are read in blocks. Maximum block size depends by negotiated PDU size. Current PDU size is available as bridge channel or is printed in openHAB log file. 
+Standard PDU size by PLC:
+<table>
+  <tr><td><b>PLC family</b></td><td><b>PDU size [byte]</b></td></tr>
+  <tr><td>S7-300</td><td>240</td></tr>
+  <tr><td>S7-400</td><td>480</td></tr>
+  <tr><td>S7-1200</td><td>240</td></tr>
+  <tr><td>S7-1500</td><td>960</td></tr>  
+</table>
+
+If data length is greater than PDU size limit, another block read is established.
+
+Similarly with gaps (unused data parts). If gap between configured data if greater then 32 bytes, new block read is established. Gaps smaller than 32 bytes means less read from PLC.
+
+Overview about read areas or read requests per second are available in binding. Look at bridge channels.
