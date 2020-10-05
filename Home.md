@@ -53,7 +53,7 @@ For _generic_device_ thing binding supports channels types listed in the table b
   <tr><td>chContact</td><td>bit, byte</td><td>IB0, MB10.0, DB1.DBX0.0</td><td>0 - off, 1 - on</td></tr>
   <tr><td>chSwitch</td><td>bit, byte</td><td>IB0, MB10.0, DB1.DBX0.0</td><td>0 - off, 1 - on</td></tr>
   <tr><td>chDimmer</td><td>byte</td><td>MB100, DB1.DBB10</td><td>Value range is 0-100</td></tr>
-  <tr><td>chRollershutter</td><td>byte</td><td>MB5</td><td>State specifies position (0-100%). Command sends Stop/Up/Down (2-Stop,4-Up,8-Down).</td></tr>
+  <tr><td>chRollershutter</td><td>byte</td><td>MB5</td><td>State specifies position (0-100%). Command sends Stop/Up/Down (2-Stop, 4-Up, 8-Down).</td></tr>
 </table>
 
 Every channel has two parameters _stateAddress_ and _commandAddress_. At least one must have a defined value. Supported PLC areas are inputs _I(E)_, outputs _Q(A)_, memory _M_ and datablocks _DB_. Symbolic addressing is not supported.
