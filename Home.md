@@ -47,7 +47,7 @@ For _generic_device_ thing binding supports channels types listed in the table b
  
 <table>
   <tr><td><b>Channel type</b></td><td><b>Simatic data type</b></td><td><b>Address example</b></td><td><b>Notes</b></td></tr>
-  <tr><td>chNumber</td><td>bit, byte, word, dword, float</td><td>IB0, E0.0, MW5, MD10, DB1.DBD4F</td><td>Numbers are represent in signed form. Their maximum value depends on the used type.<br>Floating point number is stored in 4 bytes formatted according to IEEE 754. PLC address for float must be specified as DWORD with 'F' sign at the end of address.</td></tr>
+  <tr><td>chNumber</td><td>bit, byte, word, dword, float</td><td>IB0, E0.0, MW5, MD10, DB1.DBD4F</td><td>Numbers are represent in signed form. Their maximum value depends on the used type.<br>Floating point number is stored in 4 bytes formatted according to IEEE 754. PLC address for float must be specified as DWORD with 'F' sign at the end of address.<br>Extra parameter unit can be specified (since 3.0.5). To push unit into the item number with dimension must be defined.</td></tr>
   <tr><td>chColor</td><td>dword</td><td>MD100, DB1.DBD20</td><td>All color parts are transferred in one double word. Each color component corresponds to one byte. Bytes assignment:<br>RGB - byte 0 - Red, 1 - Green, 2 - Blue, 3 - Not used</td></tr>
   <tr><td>chString</td><td>byte array</td><td>MB100[32], DB1.DBB0[20]</td><td>Array of bytes represent null terminated string. Length of array is specified in square brackets behind type definition (e.g. MB100[32] defines byte array at address MB100 with length 32 bytes)</td></tr>
   <tr><td>chContact</td><td>bit, byte</td><td>IB0, MB10.0, DB1.DBX0.0</td><td>0 - off, 1 - on</td></tr>
@@ -56,7 +56,7 @@ For _generic_device_ thing binding supports channels types listed in the table b
   <tr><td>chRollershutter</td><td>byte</td><td>MB5</td><td>State specifies position (0-100%). Command sends Stop/Up/Down (2-Stop, 4-Up, 8-Down).</td></tr>
 </table>
 
-Every channel has two parameters _stateAddress_ and _commandAddress_. At least one must have a defined value. Supported PLC areas are inputs _I(E)_, outputs _Q(A)_, memory _M_ and datablocks _DB_. Symbolic addressing is not supported.
+Every channel has two parameters _stateAddress_ and _commandAddress_. At least one must have a defined value. Number item has extra parameter _unit_. Supported PLC areas are inputs _I(E)_, outputs _Q(A)_, memory _M_ and datablocks _DB_. Symbolic addressing is not supported.
 
 Channel text file definition as part of thing:
 
@@ -75,9 +75,9 @@ Channel text file definition as part of thing:
         }
         Thing generic_device weather "Weather station" {
             Channels:
-                Type chNumber: temperature [ stateAddress="DB1.DBD0F" ]                
-                Type chNumber: pressure [ stateAddress="DB1.DBW4" ]
-                Type chNumber: humidity [ stateAddress="DB1.DBB6" ]
+                Type chNumber: temperature [ stateAddress="DB1.DBD0F", unit="°C" ]                
+                Type chNumber: pressure [ stateAddress="DB1.DBW4", unit="Pa" ]
+                Type chNumber: humidity [ stateAddress="DB1.DBB6", unit="%" ]
         }
         Thing generic_device hall "Hall" {
             Channels:
