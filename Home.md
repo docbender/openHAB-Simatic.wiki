@@ -20,7 +20,8 @@ Basic bridge configuration requires to know PLC address, rack and slot. Addition
   <tr><td>pollRate</td><td>No</td><td>Read period [ms]. Default is 1000ms.</td></tr>
   <tr><td>charset</td><td>No</td><td>Define code page for communicated strings (e.g. ISO-8859-1, cp1250). If blank or wrong code page is defined, system code page is used. Used code page is printed into log file as INFO.</td></tr>
   <tr><td>communicationType</td><td>No</td><td>Type of communication that should be established. Possibilities are PG, OP, S7 (default).</td></tr>
-  <tr><td>isS7200</td><td>No</td><td>Communication partner is CP243 (Simatic S7-200)</td></tr>
+  <tr><td>isS7200</td><td>No</td><td>Communication partner is CP243 (Simatic S7-200).</td></tr>
+  <tr><td>updateMode</td><td>No</td><td>Update mode of the Channel State to the openHAB framework. It can be OnChange (only the changes are updated - default) or Poll (everything read from PLC are updated).</td></tr>
 </table>
 
 Bridge definition together with things can be defined in text files. See [generic bridge configuration](https://www.openhab.org/docs/configuration/things.html#defining-bridges-using-files) for details. In short text files .things are located in ${OPENHAB_CONF}/things folder. Basic bridge configuration with required parameters looks like this:
@@ -29,7 +30,7 @@ Bridge definition together with things can be defined in text files. See [generi
 
 Example with optional parameter:
 
-    Bridge simatic:bridge:S7-416 "My PLC"  [ address="192.168.1.36", rack="0", slot="2", charset="ISO-8859-1" ]
+    Bridge simatic:bridge:S7-416 "My PLC"  [ address="192.168.1.36", rack="0", slot="2", charset="ISO-8859-1", updateMode="Poll" ]
 
 
 ## Things
