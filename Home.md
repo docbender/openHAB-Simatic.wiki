@@ -30,7 +30,7 @@ Bridge definition together with things can be defined in text files. See [generi
 
 Example with optional parameter:
 
-    Bridge simatic:bridge:S7-416 "My PLC"  [ address="192.168.1.36", rack="0", slot="2", charset="ISO-8859-1", updateMode="Poll" ]
+    Bridge simatic:bridge:S7-416 "My PLC"  [ address="192.168.1.36", rack="0", slot="2", charset="ISO-8859-1" ]
 
 
 ## Things
