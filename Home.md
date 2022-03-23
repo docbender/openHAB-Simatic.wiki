@@ -5,7 +5,7 @@ This binding for openHAB 3 has ability to connect Simatic PLC over Ethernet with
 Binding uses libnodave library to provide connection (https://sourceforge.net/projects/libnodave/). 
 
 ## Installation
-Copy binding [release](https://github.com/docbender/openHAB-Simatic/releases) in ${OPENHAB_HOME}/addons folder.
+Installation from openHAB Marketplace is recommended. If you have already installed in ${OPENHAB_HOME}/addons folder, remove binding from there first. 
 
 ## Bridge
 A Simatic Bridge is needed to connect to PLC. It provides exactly one communication channel to single PLC. 
